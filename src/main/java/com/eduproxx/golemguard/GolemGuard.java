@@ -174,7 +174,7 @@ public class GolemGuard extends JavaPlugin implements Listener {
 
     private void tickRespawns() {
         if (pendingRespawns.isEmpty()) return;
-        Iterator> it = pendingRespawns.entrySet().iterator();
+      Iterator> it = pendingRespawns.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<Location, RespawnData> entry = it.next();
             Location loc = entry.getKey();

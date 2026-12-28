@@ -1,0 +1,6 @@
+name: GolemGuard
+version: 1.0
+main: com.eduproxx.golemguard.GolemGuard
+api-version: '26.3'
+author: EDUPROXX29
+description: Golems guardaespaldas contra mobs hostiles y jugadores en PvP.

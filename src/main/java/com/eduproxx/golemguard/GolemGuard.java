@@ -174,16 +174,14 @@ public class GolemGuard extends JavaPlugin implements Listener {
 
     private void tickRespawns() {
         if (pendingRespawns.isEmpty()) return;
-      Iterator> it = pendingRespawns.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry<Location, RespawnData> entry = it.next();
-            Location loc = entry.getKey();
-            RespawnData d = entry.getValue();
+        for (Location loc : new ArrayList<>(pendingRespawns.keySet())) {
+            RespawnData d = pendingRespawns.get(loc);
+            if (d == null) continue;
             int next = d.secondsLeft() - 1;
 
             if (next <= 0) {
-                it.remove();
-                if (loc.getBlock().getType() == Material.WAXED_COPPER_BULB) {
+                pendingRespawns.remove(loc);
+                if (loc.getBlock().getType() == Material.PACKED_ICE || loc.getBlock().getType() == Material.WAXED_COPPER_BULB) {
                     IronGolem golem = (IronGolem) loc.getWorld().spawnEntity(loc.clone().add(0.5, 1.0, 0.5), EntityType.IRON_GOLEM);
                     initGolemData(golem, d.ownerId(), d.ownerName(), d.radius(), d.baseDamage(), d.bonusDamage(), d.maxHealth(), d.arrows(), d.follow(), d.blacklist());
                     linkGolemToBlock(golem, loc, d.ownerName());
@@ -195,7 +193,7 @@ public class GolemGuard extends JavaPlugin implements Listener {
                     removeBlockLabel(loc);
                 }
             } else {
-                entry.setValue(new RespawnData(d.ownerId(), d.ownerName(), d.radius(), d.baseDamage(), d.bonusDamage(),
+                pendingRespawns.put(loc, new RespawnData(d.ownerId(), d.ownerName(), d.radius(), d.baseDamage(), d.bonusDamage(),
                         d.maxHealth(), d.arrows(), d.follow(), d.blacklist(), next));
                 UUID labelId = blockToLabel.get(loc);
                 if (labelId != null && Bukkit.getEntity(labelId) instanceof TextDisplay td) {
